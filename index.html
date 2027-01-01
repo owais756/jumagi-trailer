@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Jumagi — Official Trailer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root { --rose: #c2185b; --gold: #b8860b; --maroon: #6b1d3a; --cream: #fff8ee; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; background: #000; color: var(--maroon); font-family: 'Cormorant Garamond', Georgia, serif; }
+  #film { position: fixed; inset: 0; overflow: hidden; background: var(--cream); }
+
+  /* ---------- scenes (soft cross-fades) ---------- */
+  .scene { position: absolute; inset: 0; opacity: 0; visibility: hidden; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: opacity 1s ease; }
+  .scene.on { opacity: 1; visibility: visible; z-index: 2; }
+  .scene.out { opacity: 0; z-index: 1; }
+  .bg { position: absolute; inset: -8%; z-index: 0; background-size: cover; background-position: 50% 60%; }
+  .bg.a { background: radial-gradient(ellipse at 50% 0%, #fff3d6 0%, transparent 60%), linear-gradient(160deg, #fff8ee, #fde4ea 70%, #ffeedd); }
+  .bg.b { background: radial-gradient(ellipse at 100% 100%, #ffe2c8 0%, transparent 55%), linear-gradient(200deg, #fff8ee, #fbe0e8); }
+  .bg.c { background: radial-gradient(ellipse at 0% 100%, #fde0ea 0%, transparent 55%), linear-gradient(140deg, #fffaf0, #ffeccf); }
+  .bg.gold { background: radial-gradient(circle at 50% 45%, #fff6d8 0%, #ffe3b8 45%, #f9c9cf 100%); }
+  .bg.photo { background-image: linear-gradient(rgba(255, 246, 236, .74), rgba(255, 232, 226, .86)), url(assets/venue.jpg); }
+  .bg.venue { background-image: linear-gradient(rgba(255, 236, 200, .12), rgba(255, 220, 190, .28)), url(assets/venue.jpg); filter: brightness(1.12) saturate(1.15); }
+  .bg.hb { background-image: linear-gradient(rgba(255, 246, 236, .5), rgba(255, 232, 226, .62)), url(assets/house.jpg); filter: blur(20px) brightness(1.15); }
+  .glow { position: absolute; z-index: 1; left: 50%; top: 42%; width: 80vmin; height: 80vmin; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, rgba(255, 215, 120, .5), transparent 65%); animation: breathe 6s ease-in-out infinite; }
+  @keyframes breathe { 50% { opacity: .55; transform: translate(-50%, -50%) scale(1.1); } }
+  .rays { position: absolute; z-index: 1; left: 50%; top: 46%; width: 170vmax; height: 170vmax; margin: -85vmax 0 0 -85vmax; border-radius: 50%; opacity: .55;
+    background: repeating-conic-gradient(rgba(255, 244, 190, .75) 0 5deg, transparent 5deg 16deg);
+    -webkit-mask-image: radial-gradient(circle, #000 0, transparent 55%); mask-image: radial-gradient(circle, #000 0, transparent 55%); animation: spin 50s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .scene.on .push { animation: push 10s linear both; }
+  .scene.on .pull { animation: pull 10s linear both; }
+  .scene.on .crane { animation: crane 7s ease-out both; }
+  @keyframes push { from { transform: scale(1); } to { transform: scale(1.16); } }
+  @keyframes pull { from { transform: scale(1.16); } to { transform: scale(1); } }
+  @keyframes crane { from { transform: translateY(7%) scale(1.14); } to { transform: translateY(-3%) scale(1.02); } }
+  .copy { position: relative; z-index: 4; padding: 0 8vw; }
+
+  /* ---------- type ---------- */
+  .script { font-family: 'Great Vibes', cursive; color: var(--rose); line-height: 1.12; text-shadow: 0 2px 14px rgba(255, 255, 255, .9); }
+  .script.xl { font-size: clamp(2.6rem, min(9.5vw, 14vh), 7.2rem); } .script.lg { font-size: clamp(2.4rem, 7.4vw, 5.6rem); } .script.md { font-size: clamp(2rem, 5.4vw, 4rem); }
+  .title { font-weight: 700; font-size: clamp(1.7rem, 4.6vw, 3.6rem); line-height: 1.1; color: var(--maroon); text-shadow: 0 2px 14px rgba(255, 255, 255, .9); }
+  .label { font-family: 'Cinzel', serif; font-weight: 500; text-transform: uppercase; font-size: clamp(.6rem, 1.15vw, .9rem); letter-spacing: .4em; color: var(--gold); }
+  .serif { font-size: clamp(1.15rem, 2.4vw, 1.8rem); letter-spacing: .05em; color: var(--maroon); }
+  .small-date { font-family: 'Cinzel', serif; font-weight: 700; font-size: clamp(.7rem, 1.2vw, .95rem); letter-spacing: .14em; text-transform: uppercase; color: var(--maroon); }
+  .gold-line { position: relative; width: 0; height: 2px; margin: clamp(.8rem, 2.2vh, 1.5rem) auto; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+  .gold-line::after { content: ''; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; background: var(--cream); border: 1px solid var(--gold); transform: translate(-50%, -50%) rotate(45deg); }
+  .scene.on .gold-line { animation: grow 1s ease var(--d, 0s) both; }
+  @keyframes grow { to { width: clamp(90px, 16vw, 150px); } }
+  .shine { font-family: 'Cinzel', serif; font-weight: 900; line-height: 1; background: linear-gradient(100deg, #7a4d04 0%, #b8860b 30%, #f2c94c 50%, #b8860b 70%, #7a4d04 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(0 4px 12px rgba(120, 70, 0, .35)); animation: shine 3.6s linear infinite; }
+  @keyframes shine { from { background-position: 150% 0; } to { background-position: -100% 0; } }
+
+  .a-bloom, .a-track, .a-up, .a-fade, .a-left, .a-right, .a-title { opacity: 0; }
+  .scene.on .a-bloom { animation: bloom 1.4s ease-out var(--d, 0s) both; }
+  .scene.on .a-track { animation: track 1.8s ease-out var(--d, 0s) both; }
+  .scene.on .a-up { animation: up 1.1s ease-out var(--d, 0s) both; }
+  .scene.on .a-fade { animation: fadein 1.4s ease var(--d, 0s) both; }
+  .scene.on .a-left { animation: fromL 1.3s cubic-bezier(.2, .8, .2, 1) var(--d, 0s) both; }
+  .scene.on .a-right { animation: fromR 1.3s cubic-bezier(.2, .8, .2, 1) var(--d, 0s) both; }
+  .scene.on .a-title { animation: titlein 2.2s cubic-bezier(.15, .8, .2, 1) var(--d, 0s) both, shine 3.6s linear var(--d, 0s) infinite; }
+  @keyframes bloom { from { opacity: 0; transform: scale(.82); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
+  @keyframes track { from { opacity: 0; letter-spacing: .8em; } to { opacity: 1; letter-spacing: .4em; } }
+  @keyframes up { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+  @keyframes fadein { to { opacity: 1; } }
+  @keyframes fromL { from { opacity: 0; transform: translateX(-90px); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
+  @keyframes fromR { from { opacity: 0; transform: translateX(90px); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
+  @keyframes titlein { from { opacity: 0; letter-spacing: .7em; transform: scale(1.35); filter: blur(16px); } to { opacity: 1; letter-spacing: .1em; transform: none; filter: drop-shadow(0 4px 12px rgba(120, 70, 0, .35)); } }
+
+  /* montage */
+  .shot { position: absolute; inset: 0; opacity: 0; overflow: hidden; background-repeat: no-repeat; filter: brightness(1.1) saturate(1.2) sepia(.1); }
+  .shot.on { opacity: 1; animation: punchcut 1.1s ease-out both; }
+  @keyframes punchcut { from { transform: scale(1.16); } to { transform: scale(1); } }
+  .shot::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 100%, rgba(120, 50, 30, .45), transparent 65%), linear-gradient(rgba(255, 220, 160, .12), transparent); }
+  .shot .word { position: absolute; z-index: 3; left: 0; right: 0; bottom: 17vh; font-family: 'Cinzel', serif; font-weight: 700; font-size: clamp(2rem, 7.4vw, 6rem); letter-spacing: .3em; color: #fff; text-shadow: 0 3px 24px rgba(107, 29, 58, .75); opacity: 0; }
+  .shot.on .word { animation: word .95s ease-out .08s both; }
+  @keyframes word { from { opacity: 0; letter-spacing: .7em; filter: blur(8px); } 25% { opacity: 1; filter: blur(0); } to { opacity: 1; letter-spacing: .32em; } }
+  .shot.h .hb { position: absolute; inset: -6%; background: url(assets/house.jpg) center / cover; filter: blur(22px) brightness(1.2) saturate(1.2); }
+  .shot.h img { position: absolute; z-index: 2; top: 50%; left: 50%; height: 78vh; transform: translate(-50%, -50%); border-radius: 999px 999px 10px 10px; border: 3px solid #f3d27a; box-shadow: 0 10px 50px rgba(107, 29, 58, .5); }
+
+  /* house / venue */
+  #house { flex-direction: row; gap: clamp(1.5rem, 6vw, 5rem); padding: 0 8vw; }
+  .arch { position: relative; z-index: 4; flex: none; height: 68vh; aspect-ratio: 483 / 855; border-radius: 999px 999px 12px 12px; border: 3px solid var(--gold); box-shadow: 0 0 0 8px rgba(255, 248, 238, .85), 0 16px 50px rgba(107, 29, 58, .35); overflow: hidden; }
+  .arch i { position: absolute; inset: 0; background: url(assets/house.jpg) center / cover no-repeat; }
+  .scene.on .arch { animation: archin 1.8s cubic-bezier(.2, .8, .2, 1) .3s both; }
+  .scene.on .arch i { animation: push 9s linear both; }
+  @keyframes archin { from { clip-path: inset(100% 0 0 0); opacity: 0; } to { clip-path: inset(0); opacity: 1; } }
+
+  /* countdown */
+  .cd { display: flex; justify-content: center; align-items: flex-start; gap: clamp(.4rem, 1.8vw, 1.4rem); margin-top: clamp(1rem, 3vh, 2.2rem); }
+  .cd .unit { min-width: clamp(3.6rem, 12vw, 9rem); }
+  .cd .num { font-weight: 700; font-size: clamp(2.6rem, min(10vw, 15vh), 8rem); line-height: 1; color: var(--maroon); font-variant-numeric: tabular-nums; }
+  .cd .unit.sec .num { color: var(--rose); }
+  .cd .sep { font-size: clamp(2.2rem, min(8vw, 12vh), 6.4rem); line-height: 1; color: var(--gold); }
+  .cd .cap { margin-top: .5rem; font-family: 'Cinzel', serif; font-size: clamp(.5rem, 1vw, .8rem); letter-spacing: .3em; color: var(--gold); }
+
+  .btn { display: inline-block; margin-top: 1.2rem; text-decoration: none; font-family: 'Cinzel', serif; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; cursor: pointer; }
+  .btn.solid { font-size: clamp(.7rem, 1.4vw, .95rem); color: #fff; padding: 1rem clamp(2rem, 6vw, 4.4rem); border-radius: 60px; background: linear-gradient(135deg, #e0457b, #c2185b); box-shadow: 0 6px 22px rgba(194, 24, 91, .35); }
+  .btn.ghost { margin-top: .9rem; font-size: .72rem; color: var(--maroon); padding: .75rem 1.9rem; border: 1px solid var(--gold); background: rgba(255, 250, 240, .85); }
+  .organizers { margin-top: 1rem; font-family: 'Cinzel', serif; font-size: clamp(.6rem, 1.1vw, .85rem); letter-spacing: .25em; color: var(--gold); text-transform: uppercase; line-height: 1.9; }
+
+  /* ---------- cinematic overlays ---------- */
+  #bokeh { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 41; pointer-events: none; mix-blend-mode: screen; }
+  #petals { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 42; pointer-events: none; }
+  #grain { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 50; pointer-events: none; opacity: .13; mix-blend-mode: soft-light; }
+  #vig { position: fixed; inset: 0; z-index: 45; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(110, 45, 30, .28) 100%); }
+  #leak { position: fixed; inset: 0; z-index: 46; pointer-events: none; mix-blend-mode: screen; opacity: 0; background: radial-gradient(ellipse 55% 75% at 0% 50%, rgba(255, 170, 90, .55), transparent 70%), radial-gradient(ellipse 45% 65% at 100% 15%, rgba(255, 120, 150, .4), transparent 70%); animation: leak 6s ease-in-out infinite; }
+  @keyframes leak { 0%, 100% { opacity: 0; } 40%, 60% { opacity: .7; } }
+  #flares { position: fixed; inset: 0; z-index: 47; pointer-events: none; overflow: hidden; mix-blend-mode: screen; }
+  .streak { position: absolute; left: 0; width: 70vw; height: 4px; border-radius: 4px; background: linear-gradient(90deg, transparent, rgba(255, 240, 190, .95), transparent); box-shadow: 0 0 34px 8px rgba(255, 214, 120, .7); }
+  .orb { position: absolute; width: 22vmin; height: 22vmin; border-radius: 50%; background: radial-gradient(circle, rgba(255, 244, 200, .95), rgba(255, 190, 90, .35) 40%, transparent 70%); }
+  #flash, #dip { position: fixed; inset: 0; z-index: 58; pointer-events: none; opacity: 0; }
+  #flash { background: #fff3d2; } #dip { background: var(--cream); z-index: 57; }
+  .bar { position: fixed; left: 0; right: 0; height: 9vh; background: #000; z-index: 60; transition: transform 2s cubic-bezier(.7, 0, .2, 1); }
+  .bar.top { top: 0; transform: translateY(-100%); } .bar.bot { bottom: 0; transform: translateY(100%); }
+  .letterbox .bar { transform: none; }
+  #replay { position: fixed; z-index: 70; right: 3vw; bottom: 11vh; padding: .7rem 1.6rem; font-family: 'Cinzel', serif; font-weight: 700; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--maroon); background: rgba(255, 250, 240, .92); border: 1px solid var(--gold); border-radius: 40px; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .6s; }
+  #replay.show { opacity: 1; pointer-events: auto; }
+  #begin { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2rem; text-align: center; padding: 0 8vw;
+    background: radial-gradient(ellipse at 50% 0%, #fff3d6 0%, transparent 60%), linear-gradient(160deg, #fff8ee, #fde4ea 70%, #ffeedd); }
+  #beginBtn { font-family: 'Cinzel', serif; font-weight: 700; font-size: .85rem; letter-spacing: .25em; text-transform: uppercase; color: #fff; border: 0; border-radius: 60px; padding: 1rem 2.6rem; cursor: pointer; background: linear-gradient(135deg, #e0457b, #c2185b); box-shadow: 0 6px 22px rgba(194, 24, 91, .35); }
+</style>
+</head>
+<body>
+
+<div id="film">
+
+  <!-- 0. prelude -->
+  <section class="scene" id="prelude">
+    <div class="bg a"></div><div class="glow"></div>
+    <div class="copy">
+      <div class="label a-track" style="--d:.8s">In the city of pearls…</div>
+      <div class="script md a-fade" style="--d:2.8s;margin-top:1.2rem">two families, one beautiful beginning</div>
+    </div>
+  </section>
+
+  <!-- 1. establishing shot -->
+  <section class="scene" id="est">
+    <div class="bg venue crane"></div>
+    <div class="copy" style="position:absolute;left:0;right:0;bottom:17vh">
+      <div class="label a-track" style="--d:.9s;color:#fff;text-shadow:0 2px 16px rgba(107,29,58,.8)">This January</div>
+      <div class="script lg a-bloom" style="--d:1.9s;color:#fff;text-shadow:0 3px 24px rgba(107,29,58,.85)">love writes its next chapter</div>
+    </div>
+  </section>
+
+  <!-- 2. quick-cut montage -->
+  <section class="scene" id="montage">
+    <div class="shot" style="background-image:url(assets/venue.jpg);background-size:230%;background-position:18% 42%"><span class="word">LOVE</span></div>
+    <div class="shot" style="background-image:url(assets/venue.jpg);background-size:170%;background-position:62% 30%"><span class="word">FAMILY</span></div>
+    <div class="shot" style="background-image:url(assets/venue.jpg);background-size:300%;background-position:88% 38%"><span class="word">JOY</span></div>
+    <div class="shot" style="background-image:url(assets/venue.jpg);background-size:cover;background-position:50% 60%"><span class="word">BLESSINGS</span></div>
+    <div class="shot h"><div class="hb"></div><img src="assets/house.jpg" alt=""><span class="word">HOME</span></div>
+  </section>
+
+  <!-- 3. title -->
+  <section class="scene" id="title">
+    <div class="bg gold"></div><div class="rays"></div><div class="glow"></div>
+    <div class="copy">
+      <div class="label a-track" style="--d:.5s">A new beginning</div>
+      <h1 class="shine a-title" style="--d:.9s;margin:1.2rem 0;font-size:clamp(2.4rem,min(8.6vw,17vh),7.4rem);white-space:nowrap">THE JUMAGI</h1>
+      <div class="gold-line" style="--d:2.2s"></div>
+      <div class="label a-track" style="--d:2.6s;color:var(--maroon)">Only on 02 . 01 . 2027</div>
+    </div>
+  </section>
+
+  <!-- 4. names -->
+  <section class="scene" id="names">
+    <div class="bg photo push"></div><div class="glow"></div>
+    <div class="copy">
+      <div class="label a-track" style="--d:.4s">Starring</div>
+      <div class="script xl a-left" style="--d:.9s" data-fill="groom">Mubashir</div>
+      <div class="shine a-bloom" style="--d:1.6s;font-size:clamp(1.6rem,4vw,3rem);margin:.1rem 0">&amp;</div>
+      <div class="script xl a-right" style="--d:2s" data-fill="bride">Muskan</div>
+      <div class="gold-line" style="--d:3s"></div>
+      <div class="small-date a-up" style="--d:3.4s" data-fill="dateLong">02 January 2027</div>
+    </div>
+  </section>
+
+  <!-- 5. the house -->
+  <section class="scene" id="house">
+    <div class="bg hb"></div><div class="glow"></div>
+    <div class="arch"><i></i></div>
+    <div class="copy" style="padding:0">
+      <div class="label a-track" style="--d:1.2s">The destination</div>
+      <h2 class="title a-bloom" style="--d:1.7s;margin:.6rem 0">The Jumagi Venue</h2>
+      <div class="gold-line" style="--d:2.4s"></div>
+      <div class="serif a-up" style="--d:2.8s;font-weight:700" data-fill="city">Ashiyana ShamsFaiz</div>
+      <div class="serif a-up" style="--d:3.1s;font-size:clamp(.95rem,1.8vw,1.35rem)">Hyderabad, Telangana</div>
+      <div class="small-date a-up" style="--d:3.5s;margin-top:.5rem" data-fill="venueWhen">02 January 2027 · 8:00 PM</div>
+      <div class="btn ghost a-up" style="--d:4s">View location</div>
+    </div>
+  </section>
+
+  <!-- 6. countdown -->
+  <section class="scene" id="countdown">
+    <div class="bg c pull"></div><div class="rays" style="opacity:.3"></div>
+    <div class="copy">
+      <div class="label a-track" style="--d:.2s">The countdown begins</div>
+      <h2 class="script md a-bloom" style="--d:.6s;margin-top:.5rem">Counting the days</h2>
+      <div class="cd a-up" style="--d:1s">
+        <div class="unit"><div class="num" id="cd-d">00</div><div class="cap">DAYS</div></div><div class="sep">:</div>
+        <div class="unit"><div class="num" id="cd-h">00</div><div class="cap">HOURS</div></div><div class="sep">:</div>
+        <div class="unit"><div class="num" id="cd-m">00</div><div class="cap">MINUTES</div></div><div class="sep">:</div>
+        <div class="unit sec"><div class="num" id="cd-s">00</div><div class="cap">SECONDS</div></div>
+      </div>
+      <div class="gold-line" style="--d:1.6s"></div>
+    </div>
+  </section>
+
+  <!-- 7. blessing -->
+  <section class="scene" id="blessing">
+    <div class="bg venue crane" style="filter:brightness(1.18) saturate(1.1) blur(2px)"></div>
+    <div style="position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at center,rgba(255,246,236,.82) 0%,rgba(255,232,226,.6) 70%)"></div><div class="glow"></div>
+    <div class="copy">
+      <h2 class="script lg a-bloom" style="--d:.6s">Our next chapter begins</h2>
+      <div class="label a-track" style="--d:1.6s;margin:1rem 0">with your love &amp; blessings</div>
+      <div class="serif a-up" style="--d:2.4s;letter-spacing:.14em"><span data-fill="groom">Mubashir</span> &amp; <span data-fill="bride">Muskan</span></div>
+    </div>
+  </section>
+
+  <!-- 8. rsvp + end card -->
+  <section class="scene" id="end">
+    <div class="bg gold"></div><div class="rays" style="opacity:.4"></div><div class="glow"></div>
+    <div class="copy">
+      <h2 class="script lg a-bloom" style="--d:.3s">Be there to</h2>
+      <div class="serif a-up" style="--d:1s;margin-top:.3rem">make this story complete</div>
+      <div class="gold-line" style="--d:1.6s"></div>
+      <div class="label a-track" style="--d:2s;color:var(--rose)">Kindly RSVP</div>
+      <div class="btn solid a-up" style="--d:2.4s">Confirm your presence</div>
+      <div class="script md a-bloom" style="--d:4.6s;margin-top:1rem">See you there!</div>
+      <div class="shine a-fade" style="--d:6.2s;font-size:clamp(1.2rem,3vw,2.2rem);letter-spacing:.2em;margin-top:.8rem">THE JUMAGI · 02.01.2027</div>
+      <div class="organizers a-up" style="--d:7s"><div>Organizers</div><div>Bride's Family</div></div>
+    </div>
+  </section>
+</div>
+
+<canvas id="bokeh"></canvas>
+<canvas id="petals"></canvas>
+<div id="vig"></div>
+<div id="leak"></div>
+<div id="flares"></div>
+<canvas id="grain"></canvas>
+<div id="dip"></div>
+<div id="flash"></div>
+<div class="bar top"></div><div class="bar bot"></div>
+<button id="replay">Replay</button>
+<div id="sync" style="display:none;position:fixed;inset:0;z-index:9999;background:#f0f"></div>
+
+<div id="begin">
+  <div class="label">You are invited</div>
+  <div class="script" style="font-size:clamp(2.6rem,9vw,5rem)">A New Beginning</div>
+  <button id="beginBtn">Play trailer &#9834;</button>
+</div>
+
+<script src="assets/joy.js?v=3"></script>
+<script>
+/* ===== EDIT YOUR DETAILS HERE ===== */
+const CONFIG = {
+  groom: 'Mubashir',
+  bride: 'Muskan',
+  dateISO: '2027-01-02T20:00:00',      // date/time (countdown target)
+  dateLong: '02 January 2027',
+  dateDots: '02 . 01 . 2027',
+  city: 'Ashiyana ShamsFaiz',
+  venueWhen: '02 January 2027 · 8:00 PM'
+};
+/* =================================== */
+
+const $ = id => document.getElementById(id);
+document.querySelectorAll('[data-fill]').forEach(el => { if (CONFIG[el.dataset.fill]) el.textContent = CONFIG[el.dataset.fill]; });
+document.title = `${CONFIG.groom} & ${CONFIG.bride} — The Jumagi (Trailer)`;
+Joy.bokeh($('bokeh')); Joy.petals($('petals'), 32);
+
+/* film grain */
+const gc = $('grain'); gc.width = 320; gc.height = 180; const gx = gc.getContext('2d'), gd = gx.createImageData(320, 180);
+setInterval(() => { for (let i = 0; i < gd.data.length; i += 4) { const v = Math.random() * 255; gd.data[i] = gd.data[i + 1] = gd.data[i + 2] = v; gd.data[i + 3] = 255; } gx.putImageData(gd, 0, 0); }, 80);
+
+/* ---------- scene handling ---------- */
+const film = $('film'), flashEl = $('flash'), dipEl = $('dip');
+const scenes = {}; ['prelude', 'est', 'montage', 'title', 'names', 'house', 'countdown', 'blessing', 'end'].forEach(id => scenes[id] = $(id));
+let current = null;
+function setScene(id) {
+  const prev = current && scenes[current]; current = id;
+  const s = scenes[id]; s.classList.remove('on', 'out'); void s.offsetWidth; s.classList.add('on');
+  if (prev && prev !== s) { prev.classList.add('out'); setTimeout(() => { if (current !== prev.id) prev.classList.remove('on', 'out'); }, 1050); }
+}
+const glint = (ms = 700, peak = .5) => flashEl.animate([{ opacity: 0 }, { opacity: peak, offset: .25 }, { opacity: 0 }], { duration: ms, easing: 'ease-in-out' });
+const dip = (on, ms) => { dipEl.style.transition = `opacity ${ms}ms linear`; dipEl.style.opacity = on ? 1 : 0; };
+const thud = () => film.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.035)', offset: .2 }, { transform: 'scale(1)' }], { duration: 900, easing: 'ease-out' });
+function flare(y = 50, ms = 1700) {             // anamorphic lens streak sweeping across the frame
+  const s = document.createElement('div'), o = document.createElement('div'); s.className = 'streak'; o.className = 'orb';
+  s.style.top = o.style.top = y + '%'; o.style.marginTop = '-11vmin'; $('flares').append(s, o);
+  const a = s.animate([{ transform: 'translateX(-80vw)', opacity: 0 }, { opacity: 1, offset: .4 }, { transform: 'translateX(110vw)', opacity: 0 }], { duration: ms, easing: 'ease-in-out' });
+  o.animate([{ left: '-20vw', opacity: 0 }, { opacity: 1, offset: .4 }, { left: '110vw', opacity: 0 }], { duration: ms, easing: 'ease-in-out' });
+  a.onfinish = () => { s.remove(); o.remove(); };
+}
+function shot(k) { scenes.montage.querySelectorAll('.shot').forEach((e, i) => { e.classList.remove('on'); if (i === k) { void e.offsetWidth; e.classList.add('on'); } }); }
+const pad2 = n => String(n).padStart(2, '0');
+function showCd(sec) { sec = Math.max(0, sec); $('cd-d').textContent = pad2(Math.floor(sec / 86400)); $('cd-h').textContent = pad2(Math.floor(sec % 86400 / 3600)); $('cd-m').textContent = pad2(Math.floor(sec % 3600 / 60)); $('cd-s').textContent = pad2(Math.floor(sec % 60)); }
+const pulseSec = () => $('cd-s').animate([{ transform: 'scale(1.35)' }, { transform: 'scale(1)' }], { duration: 480, easing: 'ease-out' });
+
+/* ---------- the edit: cue list (ms) ---------- */
+const DUR = 58.5;
+const cd = { base: 0 };
+let audio = null;
+const cues = [
+  [0,     () => setScene('prelude')],
+  [5200,  () => { setScene('est'); flare(38); }],
+  [10200, () => { setScene('montage'); shot(0); glint(500, .6); }],
+  [11100, () => { shot(1); glint(500, .6); }],
+  [12000, () => { shot(2); glint(500, .6); }],
+  [12900, () => { shot(3); glint(500, .6); }],
+  [13800, () => { shot(4); glint(500, .6); }],
+  [15000, () => { setScene('title'); glint(1200, .9); thud(); flare(48, 2200); Joy.burst(34); }],
+  [21000, () => { setScene('names'); flare(60); }],
+  [27000, () => { setScene('house'); flare(42); }],
+  [34000, () => { setScene('countdown'); showCd(cd.base); glint(800, .6); }],
+  ...[0, 1, 2, 3, 4].map(k => [35200 + k * 1000, () => { showCd(cd.base - k - 1); pulseSec(); }]),
+  [41000, () => { setScene('blessing'); Joy.burst(46); flare(55, 2200); }],
+  [47000, () => { setScene('end'); glint(1200, .9); thud(); flare(46, 2200); Joy.burst(40); }],
+  [56400, () => { dip(true, 1800); if (audio) { const t = setInterval(() => { audio.volume = Math.max(0, audio.volume - .05); if (audio.volume <= 0) clearInterval(t); }, 90); } }],
+  [58000, () => $('replay').classList.add('show')]
+];
+
+/* ---------- start: plays assets/music.mp3 ---------- */
+function runCues() {
+  const t0 = performance.now(); let i = 0;
+  (function tick() { const el = audio && audio.currentTime > 0 ? audio.currentTime * 1000 : performance.now() - t0; while (i < cues.length && cues[i][0] <= el) cues[i++][1](); if (i < cues.length) requestAnimationFrame(tick); })();
+}
+function start() {
+  $('begin').style.display = 'none';
+  document.body.classList.add('letterbox');
+  cd.base = Math.max(0, Math.floor((new Date(CONFIG.dateISO) - Date.now()) / 1000));
+  let started = false;
+  const go = () => { if (started) return; started = true; if (/[?&]sync/.test(location.search)) { const m = $('sync'); m.style.display = 'block'; setTimeout(() => m.style.display = 'none', 250); } runCues(); };
+  audio = new Audio(JoyMusic.MUSIC); audio.volume = 1;
+  audio.addEventListener('error', () => { audio = null; JoyMusic.musicNotice('Music file not found: assets/music.mp3'); go(); });
+  audio.play().then(go).catch(() => { if (audio) { JoyMusic.musicNotice('Could not start the song - click Replay and press Play trailer'); } go(); });
+}
+$('beginBtn').addEventListener('click', start);
+$('replay').addEventListener('click', () => location.reload());
+if (/[?&]auto/.test(location.search)) start();      // ?auto = start without the button (for screen recording)
+</script>
+</body>
+</html>
