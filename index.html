@@ -117,6 +117,8 @@
   .letterbox .bar { transform: none; }
   #replay { position: fixed; z-index: 70; right: 3vw; bottom: 11vh; padding: .7rem 1.6rem; font-family: 'Cinzel', serif; font-weight: 700; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--maroon); background: rgba(255, 250, 240, .92); border: 1px solid var(--gold); border-radius: 40px; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .6s; }
   #replay.show { opacity: 1; pointer-events: auto; }
+  .dl { position: fixed; z-index: 70; left: 3vw; bottom: 11vh; padding: .7rem 1.6rem; font-family: 'Cinzel', serif; font-weight: 700; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; color: var(--maroon); background: rgba(255, 250, 240, .92); border: 1px solid var(--gold); border-radius: 40px; opacity: 0; pointer-events: none; transition: opacity .6s; }
+  .dl.show { opacity: 1; pointer-events: auto; }
   #begin { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2rem; text-align: center; padding: 0 8vw;
     background: radial-gradient(ellipse at 50% 0%, #fff3d6 0%, transparent 60%), linear-gradient(160deg, #fff8ee, #fde4ea 70%, #ffeedd); }
   #beginBtn { font-family: 'Cinzel', serif; font-weight: 700; font-size: .85rem; letter-spacing: .25em; text-transform: uppercase; color: #fff; border: 0; border-radius: 60px; padding: 1rem 2.6rem; cursor: pointer; background: linear-gradient(135deg, #e0457b, #c2185b); box-shadow: 0 6px 22px rgba(194, 24, 91, .35); }
@@ -245,12 +247,14 @@
 <div id="flash"></div>
 <div class="bar top"></div><div class="bar bot"></div>
 <button id="replay">Replay</button>
-<div id="sync" style="display:none;position:fixed;inset:0;z-index:9999;background:#f0f"></div>
+<a id="dlEnd" class="dl" href="Jumagi-Trailer.mp4" download="The-Jumagi-Trailer.mp4">Download video &#8681;</a>
+<div id="sync" style="display:none;position:fixed;left:0;top:0;width:8px;height:8px;z-index:9999;background:#f0f"></div>
 
 <div id="begin">
   <div class="label">You are invited</div>
   <div class="script" style="font-size:clamp(2.6rem,9vw,5rem)">A New Beginning</div>
   <button id="beginBtn">Play trailer &#9834;</button>
+  <a id="dlBegin" href="Jumagi-Trailer.mp4" download="The-Jumagi-Trailer.mp4" style="font-family:'Cinzel',serif;font-weight:700;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--maroon);text-decoration:underline">Download video with music &#8681;</a>
 </div>
 
 <script src="assets/joy.js?v=3"></script>
@@ -320,7 +324,7 @@ const cues = [
   [41000, () => { setScene('blessing'); Joy.burst(46); flare(55, 2200); }],
   [47000, () => { setScene('end'); glint(1200, .9); thud(); flare(46, 2200); Joy.burst(40); }],
   [56400, () => { dip(true, 1800); if (audio) { const t = setInterval(() => { audio.volume = Math.max(0, audio.volume - .05); if (audio.volume <= 0) clearInterval(t); }, 90); } }],
-  [58000, () => $('replay').classList.add('show')]
+  [58000, () => { if (!/[?&]sync/.test(location.search)) { $('replay').classList.add('show'); $('dlEnd').classList.add('show'); } }]
 ];
 
 /* ---------- start: plays assets/music.mp3 ---------- */
@@ -332,8 +336,10 @@ function start() {
   $('begin').style.display = 'none';
   document.body.classList.add('letterbox');
   cd.base = Math.max(0, Math.floor((new Date(CONFIG.dateISO) - Date.now()) / 1000));
+  const REC = /[?&]sync/.test(location.search);
   let started = false;
-  const go = () => { if (started) return; started = true; if (/[?&]sync/.test(location.search)) { const m = $('sync'); m.style.display = 'block'; setTimeout(() => m.style.display = 'none', 250); } runCues(); };
+  const go = () => { if (started) return; started = true; if (/[?&]sync/.test(location.search)) { const m = $('sync'); m.style.display = 'block'; setTimeout(() => m.style.display = 'none', 400); } runCues(); };
+  if (REC) { audio = null; go(); return; }
   audio = new Audio(JoyMusic.MUSIC); audio.volume = 1;
   audio.addEventListener('error', () => { audio = null; JoyMusic.musicNotice('Music file not found: assets/music.mp3'); go(); });
   audio.play().then(go).catch(() => { if (audio) { JoyMusic.musicNotice('Could not start the song - click Replay and press Play trailer'); } go(); });
